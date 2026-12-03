@@ -40,7 +40,7 @@
   <img src="{% static 'images/infrastructure/highway-project.jpg' %}?v=20261126d" alt="Highway corridor planning and delay prediction" loading="lazy" style="height:160px;">
 </figure>
 
-<form method="post" class="panel form-card" novalidate data-loading>
+<form method="post" enctype="multipart/form-data" class="panel form-card" novalidate data-loading>
   {% csrf_token %}
 
   <div class="form-section">
@@ -182,6 +182,22 @@
         {{ form.start_date }}
         <span class="form-help">{{ form.start_date.help_text }}</span>
         {% if form.start_date.errors %}<span class="form-error">{{ form.start_date.errors|join:", " }}</span>{% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <h3>Supporting document</h3>
+    <p>Attach a land document to keep with this scenario's project record. PDF, image, Word, Excel or CSV up to 10 MB.</p>
+    <div class="form-grid">
+      <div class="form-field full">
+        <label for="{{ form.attachment.id_for_label }}">{{ form.attachment.label }}</label>
+        {{ form.attachment }}
+        <span class="form-help">{{ form.attachment.help_text }}</span>
+        {% if form.attachment.errors %}<span class="form-error">{{ form.attachment.errors|join:", " }}</span>{% endif %}
+        {% if selected_project and selected_project.attachment %}
+        <span class="form-help">Current file: <a href="{{ selected_project.attachment.url }}" target="_blank" rel="noopener">{{ selected_project.attachment.name }}</a></span>
+        {% endif %}
       </div>
     </div>
   </div>

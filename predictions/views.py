@@ -83,7 +83,7 @@ def project_list(request):
 @login_required
 def project_create(request):
     if request.method == 'POST':
-        form = ProjectForm(request.POST)
+        form = ProjectForm(request.POST, request.FILES)
         if form.is_valid():
             project = form.save(commit=False)
             project.created_by = request.user
@@ -123,7 +123,7 @@ def project_detail(request, pk):
 def project_edit(request, pk):
     project = get_object_or_404(LandAcquisitionProject, pk=pk)
     if request.method == 'POST':
-        form = ProjectForm(request.POST, instance=project)
+        form = ProjectForm(request.POST, request.FILES, instance=project)
         if form.is_valid():
             project = form.save()
             services.log_activity(request.user, 'project_updated', 'LandAcquisitionProject', project.pk, project.project_name)
@@ -209,11 +209,14 @@ def predict_scenario(request):
         }
 
     if request.method == 'POST':
-        form = PredictionForm(request.POST)
+        form = PredictionForm(request.POST, request.FILES)
         if form.is_valid():
+            uploaded_document = form.cleaned_data.get('attachment')
             selected = form.cleaned_data.get('project')
             if selected:
                 project = form.apply_to_project(selected)
+                if uploaded_document:
+                    project.attachment = uploaded_document
                 project.save()
                 services.log_activity(
                     request.user, 'project_snapshot_updated', 'LandAcquisitionProject',
@@ -229,6 +232,8 @@ def predict_scenario(request):
                     is_synthetic=False,
                 )
                 form.apply_to_project(project)
+                if uploaded_document:
+                    project.attachment = uploaded_document
                 project.save()
                 services.log_activity(
                     request.user, 'project_created', 'LandAcquisitionProject',

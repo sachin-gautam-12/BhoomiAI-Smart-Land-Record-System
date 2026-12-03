@@ -93,6 +93,12 @@ class LandAcquisitionProject(models.Model):
     stakeholder_issues = models.PositiveIntegerField(default=0)
 
     start_date = models.DateField(default=date.today)
+    attachment = models.FileField(
+        upload_to='project_attachments/%Y/%m/',
+        blank=True,
+        null=True,
+        help_text='Optional supporting land document (PDF, image, Word, Excel or CSV).',
+    )
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default=STATUS_ON_TRACK)
 
     is_synthetic = models.BooleanField(default=True)

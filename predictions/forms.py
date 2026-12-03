@@ -21,7 +21,7 @@ class ProjectForm(forms.ModelForm):
             'environmental_clearance_status', 'legal_case_count',
             'rehabilitation_status', 'project_budget', 'allocated_budget',
             'project_duration_months', 'elapsed_months', 'stakeholder_issues',
-            'start_date',
+            'start_date', 'attachment',
         ]
         widgets = {
             'project_name': forms.TextInput(attrs=TEXT_INPUT),
@@ -44,6 +44,11 @@ class ProjectForm(forms.ModelForm):
             'elapsed_months': forms.NumberInput(attrs=NUMBER_INPUT),
             'stakeholder_issues': forms.NumberInput(attrs=NUMBER_INPUT),
             'start_date': forms.DateInput(attrs={**TEXT_INPUT, 'type': 'date'}),
+            'attachment': forms.ClearableFileInput(attrs={
+                'class': 'form-input file-input',
+                'accept': ('.pdf,.png,.jpg,.jpeg,.tif,.tiff,.bmp,.webp,'
+                           '.doc,.docx,.xls,.xlsx,.csv'),
+            }),
         }
 
     def clean(self):
@@ -119,6 +124,16 @@ class PredictionForm(forms.Form):
         required=False,
         widget=forms.DateInput(attrs={**TEXT_INPUT, 'type': 'date'}),
         help_text='Leave blank to estimate from elapsed months.',
+    )
+    attachment = forms.FileField(
+        required=False,
+        label='Supporting document (optional)',
+        widget=forms.ClearableFileInput(attrs={
+            'class': 'form-input file-input',
+            'accept': ('.pdf,.png,.jpg,.jpeg,.tif,.tiff,.bmp,.webp,'
+                       '.doc,.docx,.xls,.xlsx,.csv'),
+        }),
+        help_text='Attach a land document (PDF, image, Word, Excel or CSV) to keep with this scenario.',
     )
 
     PROJECT_FIELDS = [

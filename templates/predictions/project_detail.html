@@ -75,6 +75,7 @@
       <div><dt>Allocated</dt><dd>{{ project.allocated_budget|floatformat:1 }} Cr</dd></div>
       <div><dt>Start date</dt><dd>{{ project.start_date|date:"d M Y" }}</dd></div>
       <div><dt>Planned end</dt><dd>{{ project.planned_end_date|date:"d M Y" }}</dd></div>
+      {% if project.attachment %}<div><dt>Document</dt><dd><a href="{{ project.attachment.url }}" target="_blank" rel="noopener">View / download</a></dd></div>{% endif %}
     </dl>
   </section>
 

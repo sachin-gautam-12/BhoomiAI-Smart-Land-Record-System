@@ -21,7 +21,7 @@
 </div>
 {% endif %}
 
-<form method="post" class="panel form-card" novalidate>
+<form method="post" enctype="multipart/form-data" class="panel form-card" novalidate>
   {% csrf_token %}
 
   <div class="form-section">
@@ -149,6 +149,22 @@
         <label for="{{ form.elapsed_months.id_for_label }}">Elapsed months</label>
         {{ form.elapsed_months }}
         {% if form.elapsed_months.errors %}<span class="form-error">{{ form.elapsed_months.errors|join:", " }}</span>{% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <h3>Supporting document</h3>
+    <p>Attach a land document to keep with this project. PDF, image, Word, Excel or CSV up to 10 MB.</p>
+    <div class="form-grid">
+      <div class="form-field full">
+        <label for="{{ form.attachment.id_for_label }}">Land document (optional)</label>
+        {{ form.attachment }}
+        <span class="form-help">PDF, image, Word (.doc/.docx), Excel (.xls/.xlsx) or CSV.</span>
+        {% if form.attachment.errors %}<span class="form-error">{{ form.attachment.errors|join:", " }}</span>{% endif %}
+        {% if project and project.attachment %}
+        <span class="form-help">Current file: <a href="{{ project.attachment.url }}" target="_blank" rel="noopener">{{ project.attachment.name }}</a></span>
+        {% endif %}
       </div>
     </div>
   </div>
