@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 {% block title %}BhoomiAI — Predictive Analytics for Land Acquisition Delays{% endblock %}
+{% block body_class %}home-page{% endblock %}
 
 {% block content %}
 <section class="hero">
@@ -69,7 +70,7 @@
       </div>
 
       <div class="hero-map-card" aria-hidden="true">
-        <img src="{% static 'images/india-map.svg' %}?v=20261124i" alt="" width="620" height="700">
+        <img src="{% static 'images/india-map.svg' %}?v=20261203e" alt="" width="620" height="700">
         <div class="hm-meta">
           <strong>{{ avg_acquisition|default:0 }}% avg acquisition</strong>
           <span class="hm-live">Live</span>

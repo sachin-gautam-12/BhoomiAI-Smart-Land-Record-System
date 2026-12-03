@@ -10,6 +10,12 @@
   <script>
     (function () {
       try {
+        var q = new URLSearchParams(window.location.search).get('theme');
+        if (q === 'dark' || q === 'light') {
+          localStorage.setItem('bhoomiai-theme', q);
+          document.documentElement.setAttribute('data-theme', q);
+          return;
+        }
         var saved = localStorage.getItem('bhoomiai-theme');
         if (saved) document.documentElement.setAttribute('data-theme', saved);
       } catch (e) {}
@@ -18,12 +24,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{% static 'css/tokens.css' %}?v=20261126f">
-  <link rel="stylesheet" href="{% static 'css/base.css' %}?v=20261126f">
-  <link rel="stylesheet" href="{% static 'vendor/lenis/lenis.css' %}?v=20261126f">
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}?v=20261203e">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}?v=20261203e">
+  <link rel="stylesheet" href="{% static 'vendor/lenis/lenis.css' %}?v=20261203e">
   {% block extra_head %}{% endblock %}
 </head>
-<body {% if user.is_authenticated %}data-live-url="{% url 'core:live' %}"{% endif %}>
+<body class="{% block body_class %}{% endblock %}" {% if user.is_authenticated %}data-live-url="{% url 'core:live' %}"{% endif %}>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="bg-wallpaper" aria-hidden="true"
        style="--wallpaper-light:url('{% static 'images/wallpaper-light.svg' %}'); --wallpaper-dark:url('{% static 'images/wallpaper-dark.svg' %}');"></div>
@@ -38,10 +44,10 @@
 
   {% include 'partials/footer.html' %}
 
-  <script src="{% static 'js/theme.js' %}?v=20261126f"></script>
-  <script src="{% static 'js/app.js' %}?v=20261126f"></script>
-  <script src="{% static 'vendor/lenis/lenis.min.js' %}?v=20261126f"></script>
-  <script src="{% static 'js/lenis-init.js' %}?v=20261126f"></script>
+  <script src="{% static 'js/theme.js' %}?v=20261203e"></script>
+  <script src="{% static 'js/app.js' %}?v=20261203e"></script>
+  <script src="{% static 'vendor/lenis/lenis.min.js' %}?v=20261203e"></script>
+  <script src="{% static 'js/lenis-init.js' %}?v=20261203e"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   {% block scripts %}{% endblock %}
   {% block extra_js %}{% endblock %}
